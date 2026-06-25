@@ -203,10 +203,11 @@ header p{
 }
  
 .country-name{
-  font-size:40px;
+  font-size:32px;
   font-weight:bold;
   color:#4a3b1e;
   margin-bottom:8px;
+  line-height:1.1;
 }
  
 .region{
@@ -303,11 +304,11 @@ header p{
   padding-right:8px;
 }
  
-/* JAPAN */
- 
-.japan-btn{
-  background:#ece9d7;
-  border:1.5px solid #c9c0a8;
+/* THEME BUTTONS & FACT BOXES — generic, driven by CSS variables */
+
+.theme-btn{
+  background:var(--btn-bg);
+  border:1.5px solid var(--btn-border);
   border-radius:16px;
   padding:14px;
   display:flex;
@@ -315,359 +316,79 @@ header p{
   gap:12px;
   cursor:pointer;
   transition:0.25s;
+
+  white-space:normal;
+  word-break:break-word;
+  text-align:left;
+
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.8),
     0 2px 4px rgba(0,0,0,0.05);
-  white-space:nowrap;
 }
- 
-.japan-btn:hover{
+
+.theme-btn:hover{
   transform:translateX(4px);
-  background:#f3efdf;
-  border-color:#b79e62;
+  background:var(--btn-bg-hover);
+  border-color:var(--btn-border-hover);
 }
- 
-.japan-btn-icon{ font-size:20px; }
- 
-.japan-btn-name{
+
+.theme-btn-icon{ font-size:20px; }
+
+.theme-btn-name{
   font-size:15px;
   font-weight:bold;
-  color:#4b3d26;
+  color:var(--btn-text);
 }
- 
-.japan-facts-box{
-  background:#efeddc;
-  border:1.5px solid #cfc5ab;
-  border-radius:28px;
-  padding:34px;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.7),
-    0 3px 10px rgba(0,0,0,0.05);
-}
- 
-.japan-facts-box h2{ color:#2f1d0d; font-size:42px; margin-bottom:24px; }
-.japan-facts-box ul{ padding-left:24px; }
-.japan-facts-box li{ margin-bottom:16px; line-height:1.9; color:#2f2418; font-size:16px; }
- 
-/* BRAZIL */
- 
-.brazil-btn{
-  background:#edf2dd;
-  border:1.5px solid #adc07d;
-  border-radius:16px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
-  transition:0.25s;
-  white-space:nowrap;
-}
- 
-.brazil-btn:hover{
-  transform:translateX(4px);
-  background:#f4f8e7;
-  border-color:#69833e;
-}
- 
-.brazil-btn-icon{ font-size:20px; }
- 
-.brazil-btn-name{
-  font-size:15px;
-  font-weight:bold;
-  color:#35552f;
-}
- 
-.brazil-facts-box{
-  background:linear-gradient(145deg,#eef3dc,#dce8c7);
-  border:1.5px solid #9cae73;
+
+.theme-facts-box{
+  background:var(--box-bg);
+  border:1.5px solid var(--box-border);
   border-radius:28px;
   padding:34px;
 }
- 
-.brazil-facts-box h2{ color:#2f5a34; font-size:42px; margin-bottom:24px; }
-.brazil-facts-box ul{ padding-left:24px; }
-.brazil-facts-box li{ margin-bottom:16px; line-height:1.9; color:#2d3a29; font-size:16px; }
- 
-/* FRANCE */
- 
-.france-btn{
-  background:#eef1f4;
-  border:1.5px solid #b7c2d0;
-  border-radius:16px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
-  transition:0.25s;
-  white-space:nowrap;
+
+.theme-facts-box h2{
+  color:var(--box-heading);
+  font-size:42px;
+  margin-bottom:24px;
 }
- 
-.france-btn:hover{
-  transform:translateX(4px);
-  background:#f6f8fb;
-  border-color:#7c90ab;
+.theme-facts-box ul{ padding-left:24px; }
+.theme-facts-box li{
+  margin-bottom:16px;
+  line-height:1.9;
+  color:var(--box-text);
+  font-size:16px;
 }
- 
-.france-btn-icon{ font-size:20px; }
- 
-.france-btn-name{
-  font-size:15px;
-  font-weight:bold;
-  color:#39485c;
+
+/* PER-COUNTRY COLOR VARIABLES */
+
+.japan-theme,
+.brazil-theme,
+.france-theme,
+.egypt-theme,
+.australia-theme,
+.afghanistan-theme,
+.germany-theme,
+.peru-theme,
+.newzealand-theme,
+.china-theme,
+.russia-theme,
+.thailand-theme,
+.netherlands-theme,
+.morocco-theme,
+.nigeria-theme{
+
+  --btn-bg:#eef2f2;
+  --btn-border:#b7c0c0;
+  --btn-bg-hover:#f7f9f9;
+  --btn-border-hover:#8e9999;
+  --btn-text:#334444;
+
+  --box-bg:#f4f4f6;
+  --box-border:#b8b8c0;
+  --box-heading:#1f1f1f;
+  --box-text:#333333;
 }
- 
-.france-facts-box{
-  background:linear-gradient(145deg,#f1f4f8,#dde6f0);
-  border:1.5px solid #aab7c8;
-  border-radius:28px;
-  padding:34px;
-}
- 
-.france-facts-box h2{ color:#304864; font-size:42px; margin-bottom:24px; }
-.france-facts-box ul{ padding-left:24px; }
-.france-facts-box li{ margin-bottom:16px; line-height:1.9; color:#314150; font-size:16px; }
- 
-/* EGYPT */
- 
-.egypt-btn{
-  background:#f4ead9;
-  border:1.5px solid #cfb183;
-  border-radius:16px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
-  transition:0.25s;
-  white-space:nowrap;
-}
- 
-.egypt-btn:hover{
-  transform:translateX(4px);
-  background:#fbf1df;
-  border-color:#b3813e;
-}
- 
-.egypt-btn-icon{ font-size:20px; }
- 
-.egypt-btn-name{
-  font-size:15px;
-  font-weight:bold;
-  color:#6b4721;
-}
- 
-.egypt-facts-box{
-  background:linear-gradient(145deg,#f5ead7,#ead3aa);
-  border:1.5px solid #c29b62;
-  border-radius:28px;
-  padding:34px;
-}
- 
-.egypt-facts-box h2{ color:#7d4e11; font-size:42px; margin-bottom:24px; }
-.egypt-facts-box ul{ padding-left:24px; }
-.egypt-facts-box li{ margin-bottom:16px; line-height:1.9; color:#5b4328; font-size:16px; }
- 
-/* AUSTRALIA */
- 
-.australia-btn{
-  background:#e4f0ec;
-  border:1.5px solid #89b5a9;
-  border-radius:16px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
-  transition:0.25s;
-  white-space:nowrap;
-}
- 
-.australia-btn:hover{
-  transform:translateX(4px);
-  background:#eef7f4;
-  border-color:#4f8579;
-}
- 
-.australia-btn-icon{ font-size:20px; }
- 
-.australia-btn-name{
-  font-size:15px;
-  font-weight:bold;
-  color:#2f5d56;
-}
- 
-.australia-facts-box{
-  background:linear-gradient(145deg,#e6f2ee,#cfe4de);
-  border:1.5px solid #7ea79d;
-  border-radius:28px;
-  padding:34px;
-}
- 
-.australia-facts-box h2{ color:#25524a; font-size:42px; margin-bottom:24px; }
-.australia-facts-box ul{ padding-left:24px; }
-.australia-facts-box li{ margin-bottom:16px; line-height:1.9; color:#2d4540; font-size:16px; }
- 
-/* AFGHANISTAN */
- 
-.afghanistan-btn{
-  background:#f5efe0;
-  border:1.5px solid #c9a96e;
-  border-radius:16px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
-  transition:0.25s;
-  white-space:nowrap;
-}
- 
-.afghanistan-btn:hover{
-  transform:translateX(4px);
-  background:#fdf5e6;
-  border-color:#a07840;
-}
- 
-.afghanistan-btn-icon{ font-size:20px; }
- 
-.afghanistan-btn-name{
-  font-size:15px;
-  font-weight:bold;
-  color:#5a3e1b;
-}
- 
-.afghanistan-facts-box{
-  background:linear-gradient(145deg,#f6efe0,#e8d5aa);
-  border:1.5px solid #c4974e;
-  border-radius:28px;
-  padding:34px;
-}
- 
-.afghanistan-facts-box h2{ color:#6b4411; font-size:42px; margin-bottom:24px; }
-.afghanistan-facts-box ul{ padding-left:24px; }
-.afghanistan-facts-box li{ margin-bottom:16px; line-height:1.9; color:#4e3318; font-size:16px; }
- 
-/* GERMANY */
- 
-.germany-btn{
-  background:#f0f0f0;
-  border:1.5px solid #aaaaaa;
-  border-radius:16px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
-  transition:0.25s;
-  white-space:nowrap;
-}
- 
-.germany-btn:hover{
-  transform:translateX(4px);
-  background:#f8f8f8;
-  border-color:#777777;
-}
- 
-.germany-btn-icon{ font-size:20px; }
- 
-.germany-btn-name{
-  font-size:15px;
-  font-weight:bold;
-  color:#2b2b2b;
-}
- 
-.germany-facts-box{
-  background:linear-gradient(145deg,#f2f2f2,#dcdcdc);
-  border:1.5px solid #aaaaaa;
-  border-radius:28px;
-  padding:34px;
-}
- 
-.germany-facts-box h2{ color:#1a1a1a; font-size:42px; margin-bottom:24px; }
-.germany-facts-box ul{ padding-left:24px; }
-.germany-facts-box li{ margin-bottom:16px; line-height:1.9; color:#2b2b2b; font-size:16px; }
- 
-/* PERU */
- 
-.peru-btn{
-  background:#fceee8;
-  border:1.5px solid #d4806a;
-  border-radius:16px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
-  transition:0.25s;
-  white-space:nowrap;
-}
- 
-.peru-btn:hover{
-  transform:translateX(4px);
-  background:#fff3ef;
-  border-color:#b05540;
-}
- 
-.peru-btn-icon{ font-size:20px; }
- 
-.peru-btn-name{
-  font-size:15px;
-  font-weight:bold;
-  color:#7a2e1a;
-}
- 
-.peru-facts-box{
-  background:linear-gradient(145deg,#fceee8,#f0c8b8);
-  border:1.5px solid #c97060;
-  border-radius:28px;
-  padding:34px;
-}
- 
-.peru-facts-box h2{ color:#8b2e18; font-size:42px; margin-bottom:24px; }
-.peru-facts-box ul{ padding-left:24px; }
-.peru-facts-box li{ margin-bottom:16px; line-height:1.9; color:#5c2215; font-size:16px; }
- 
-/* NEW ZEALAND */
- 
-.newzealand-btn{
-  background:#e8f4f8;
-  border:1.5px solid #7ab8cc;
-  border-radius:16px;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  cursor:pointer;
-  transition:0.25s;
-  white-space:nowrap;
-}
- 
-.newzealand-btn:hover{
-  transform:translateX(4px);
-  background:#f0f9fc;
-  border-color:#3d8fa8;
-}
- 
-.newzealand-btn-icon{ font-size:20px; }
- 
-.newzealand-btn-name{
-  font-size:15px;
-  font-weight:bold;
-  color:#1e4f62;
-}
- 
-.newzealand-facts-box{
-  background:linear-gradient(145deg,#e8f4f8,#c8e4ee);
-  border:1.5px solid #6aaec4;
-  border-radius:28px;
-  padding:34px;
-}
- 
-.newzealand-facts-box h2{ color:#1a4a5e; font-size:42px; margin-bottom:24px; }
-.newzealand-facts-box ul{ padding-left:24px; }
-.newzealand-facts-box li{ margin-bottom:16px; line-height:1.9; color:#1e3d4a; font-size:16px; }
  
 /* SCROLLBAR */
  
@@ -809,43 +530,19 @@ header p{
     padding-bottom:4px;
   }
  
-  /* All country buttons compact */
-  .japan-btn,
-  .brazil-btn,
-  .france-btn,
-  .egypt-btn,
-  .australia-btn,
-  .afghanistan-btn,
-  .germany-btn,
-  .peru-btn,
-  .newzealand-btn{
+  /* Theme buttons compact */
+  .theme-btn{
     padding:8px 12px;
     border-radius:12px;
     flex-shrink:0;
     gap:6px;
   }
  
-  .japan-btn-icon,
-  .brazil-btn-icon,
-  .france-btn-icon,
-  .egypt-btn-icon,
-  .australia-btn-icon,
-  .afghanistan-btn-icon,
-  .germany-btn-icon,
-  .peru-btn-icon,
-  .newzealand-btn-icon{
+  .theme-btn-icon{
     font-size:15px;
   }
  
-  .japan-btn-name,
-  .brazil-btn-name,
-  .france-btn-name,
-  .egypt-btn-name,
-  .australia-btn-name,
-  .afghanistan-btn-name,
-  .germany-btn-name,
-  .peru-btn-name,
-  .newzealand-btn-name{
+  .theme-btn-name{
     font-size:12px;
   }
  
@@ -856,42 +553,18 @@ header p{
     padding-right:0;
   }
  
-  /* Facts boxes */
-  .japan-facts-box,
-  .brazil-facts-box,
-  .france-facts-box,
-  .egypt-facts-box,
-  .australia-facts-box,
-  .afghanistan-facts-box,
-  .germany-facts-box,
-  .peru-facts-box,
-  .newzealand-facts-box{
+  /* Facts box */
+  .theme-facts-box{
     padding:18px 16px;
     border-radius:16px;
   }
  
-  .japan-facts-box h2,
-  .brazil-facts-box h2,
-  .france-facts-box h2,
-  .egypt-facts-box h2,
-  .australia-facts-box h2,
-  .afghanistan-facts-box h2,
-  .germany-facts-box h2,
-  .peru-facts-box h2,
-  .newzealand-facts-box h2{
+  .theme-facts-box h2{
     font-size:20px;
     margin-bottom:12px;
   }
  
-  .japan-facts-box li,
-  .brazil-facts-box li,
-  .france-facts-box li,
-  .egypt-facts-box li,
-  .australia-facts-box li,
-  .afghanistan-facts-box li,
-  .germany-facts-box li,
-  .peru-facts-box li,
-  .newzealand-facts-box li{
+  .theme-facts-box li{
     font-size:13px;
     margin-bottom:8px;
     line-height:1.6;
